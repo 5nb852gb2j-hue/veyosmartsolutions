@@ -1,4 +1,5 @@
 ---
+import RelatedRealisation from "../components/RelatedRealisation.astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 
@@ -206,8 +207,8 @@ const steps = [
 							Ook als u al een tado°-systeem hebt, kunnen we helpen bij de
 							configuratie en het oplossen van problemen. We bekijken vooraf
 							of de gekozen oplossing geschikt is voor uw verwarmingsinstallatie.
-							Wilt u ook andere toestellen automatiseren? Ontdek onze
-							<a href="/smart-home/" class="text-[#d4af37] underline underline-offset-4">smart home-oplossingen</a>.
+							Wilt u ook andere toestellen automatiseren? Ontdek onze{" "}
+							<a href="/smart-home/" class="gold underline underline-offset-4">smart home-oplossingen</a>.
 						</p>
 					</div>
 				</div>
@@ -422,6 +423,8 @@ const steps = [
 				</div>
 			</div>
 		</section>
+
+		<RelatedRealisation slug="tado-verwarming" />
 
 		<!-- CTA -->
 		<section

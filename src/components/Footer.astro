@@ -367,7 +367,7 @@ const socialLinks = [
 		>
 			<div>
 				<p>
-					© {currentYear} VeYo Smart Solutions. Alle rechten voorbehouden.
+					© <span data-veyo-copyright-year>{currentYear > 2026 ? "2026–" + currentYear : "2026"}</span>{" "}VeYo Smart Solutions. Alle rechten voorbehouden.
 				</p>
 
 				<p class="mt-2 text-xs text-neutral-600">
@@ -400,3 +400,10 @@ const socialLinks = [
 		</div>
 	</div>
 </footer>
+
+<script>
+  const year = new Date().getFullYear();
+  document.querySelectorAll("[data-veyo-copyright-year]").forEach((el) => {
+    el.textContent = year > 2026 ? "2026–" + year : "2026";
+  });
+</script>

@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import RealisationCases from "./RealisationCases.astro";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-astro";
+import type { Realisation } from "../data/realisations";
+
+interface Props { project: Realisation }
+const { project } = Astro.props;
+---
+
+<Layout title={`${project.seoTitle} | VeYo Smart Solutions`} description={project.description}>
+  <Header />
+  <main>
+    <section class="relative overflow-hidden border-b border-[#d4af37]/15 bg-[#090909] pb-16 pt-36 sm:pb-20 sm:pt-40">
+      <div class="pointer-events-none absolute -right-32 -top-32 h-[470px] w-[470px] rounded-full bg-[#d4af37]/10 blur-[130px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <a href="/#projecten" class="inline-flex items-center gap-2 text-sm font-bold gold hover:underline">
+          <ArrowLeft size={18} aria-hidden="true" /> Alle realisaties
+        </a>
+        <p class="mt-8 text-sm font-bold uppercase tracking-[0.18em] text-[#d4af37]">{project.category}</p>
+        <h1 class="mt-4 max-w-5xl text-4xl font-black leading-[1.05] tracking-[-0.045em] text-white sm:text-6xl lg:text-7xl">{project.title}</h1>
+        {project.location && <p class="mt-5 flex items-center gap-2 text-neutral-300"><MapPin size={19} class="gold" aria-hidden="true" /> {project.location}</p>}
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-neutral-300">{project.description}</p>
+      </div>
+    </section>
+
+    <RealisationCases project={project} />
+
+    <section class="bg-[#0d0d0d] py-16 sm:py-24">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl font-black tracking-tight sm:text-4xl">Een oplossing op maat van uw woning?</h2>
+        <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-neutral-400">Vertel ons wat u nodig hebt. We bekijken samen welke slimme technologie het beste past bij uw situatie.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="/#contact" class="button gap-3">{project.contactLabel}<ArrowRight size={19} aria-hidden="true" /></a>
+          <a href={project.service.href} class="button button--secondary">{project.service.label}</a>
+        </div>
+        <a href="/#projecten" class="mt-6 inline-flex items-center gap-2 text-sm gold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> Bekijk alle realisaties</a>
+      </div>
+    </section>
+  </main>
+</Layout>

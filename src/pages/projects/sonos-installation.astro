@@ -1,4 +1,6 @@
 ---
+import RealisationCases from "../../components/RealisationCases.astro";
+import { getRealisation } from "../../data/realisations";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 
@@ -84,8 +86,8 @@ const gallery = [
 ---
 
 <Layout
-	title="Premium Sonos Home Cinema | VeYo Smart Solutions"
-	description="Premium Sonos home cinema met Sonos Arc, Sub Gen 3 en twee Era 300-speakers, professioneel geplaatst en geconfigureerd door VeYo Smart Solutions."
+	title="Sonos Home Cinema & multiroom audio | VeYo Smart Solutions"
+	description="Bekijk Sonos home cinema en multiroom audio in West-Vlaanderen: Arc, Sub, Era 300 en een nieuwe realisatie met Arc Ultra en Sub 4 in Oostende."
 >
 	<Header />
 
@@ -120,7 +122,7 @@ const gallery = [
 				</h1>
 
 				<p class="mt-8 max-w-3xl text-lg leading-8 text-neutral-300 sm:text-xl">
-					Een complete Sonos home cinema met Arc, Sub Gen 3 en twee
+					Onze eerdere Sonos-realisatie combineert een Arc, Sub Gen 3 en twee
 					Era 300-speakers voor een krachtige en ruimtelijke luisterervaring
 					bij films, series en muziek.
 				</p>
@@ -150,6 +152,7 @@ const gallery = [
 						Surround audio
 					</span>
 				</div>
+				<a href="#recente-realisaties" class="button button--secondary mt-6">Bekijk de Sonos-realisatie in Oostende</a>
 			</div>
 
 			<div class="mx-auto max-w-7xl px-6 lg:px-8">
@@ -457,6 +460,8 @@ const gallery = [
 				</div>
 			</div>
 		</section>
+
+		<RealisationCases project={getRealisation("sonos-oostende")} heading="Sonos home cinema en uitbreiding in Oostende" />
 
 		<!-- CTA -->
 		<section class="pb-24 sm:pb-32">

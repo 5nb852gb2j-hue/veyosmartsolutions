@@ -1,4 +1,6 @@
 ---
+import RealisationCases from "../../components/RealisationCases.astro";
+import { getRealisation } from "../../data/realisations";
 import Layout from "../../layouts/Layout.astro";
 import Header from "../../components/Header.astro";
 
@@ -87,8 +89,8 @@ const gallery = [
 ---
 
 <Layout
-	title="Slimme videodeurbellen | VeYo Smart Solutions"
-	description="Installatie van slimme Ring- en Eufy-videodeurbellen, bekabeld of op batterij, met smartphone-meldingen, livebeeld en slimme detectiefuncties."
+	title="Slimme videodeurbellen – Ring & Eufy | VeYo Smart Solutions"
+	description="Bekijk slimme Ring- en Eufy-videodeurbellen, waaronder Eufy C31 met E10 Smart Display in Loppem en Sint-Kruis (Brugge)."
 >
 	<Header />
 
@@ -153,6 +155,7 @@ const gallery = [
 						Bekabeld of batterij
 					</span>
 				</div>
+				<a href="#recente-realisaties" class="button button--secondary mt-6">Bekijk de Eufy C31-realisaties</a>
 			</div>
 
 			<div class="mx-auto max-w-7xl px-6 lg:px-8">
@@ -584,6 +587,8 @@ const gallery = [
 				</div>
 			</div>
 		</section>
+
+		<RealisationCases project={getRealisation("eufy-videodeurbellen")} heading="Eufy C31 – realisaties in Loppem en Sint-Kruis" />
 
 		<!-- CTA -->
 		<section class="pb-24 sm:pb-32">

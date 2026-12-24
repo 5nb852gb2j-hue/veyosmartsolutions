@@ -1,4 +1,5 @@
 ---
+import RelatedRealisation from "../components/RelatedRealisation.astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 
@@ -202,9 +203,9 @@ const benefits = [
 							het koppelen van bestaande toestellen en het maken van automatisaties
 							(Flows). We bekijken welke slimme deursloten, zoals Bold of Nuki,
 							en andere apparaten geschikt zijn voor uw woning. Voor verwarming
-							en netwerken kunt u ook onze
-							<a href="/energie-klimaat/" class="text-[#d4af37] underline underline-offset-4">slimme thermostaten</a>
-							en <a href="/wifi-netwerken/" class="text-[#d4af37] underline underline-offset-4">WiFi-oplossingen</a>
+							en netwerken kunt u ook onze{" "}
+							<a href="/energie-klimaat/" class="gold underline underline-offset-4">slimme thermostaten</a>{" "}
+							en <a href="/wifi-netwerken/" class="gold underline underline-offset-4">WiFi-oplossingen</a>{" "}
 							bekijken.
 						</p>
 					</div>
@@ -419,6 +420,8 @@ const benefits = [
 				</div>
 			</div>
 		</section>
+
+		<RelatedRealisation slug="bold-deursloten" />
 
 		<!-- CTA -->
 		<section
