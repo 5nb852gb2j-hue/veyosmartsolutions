@@ -7,7 +7,12 @@ export default defineConfig({
   site: 'https://veyosmartsolutions.com',
 
   integrations: [
-    sitemap()
+    sitemap({
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/+$/, '');
+        return !['/bedankt', '/404', '/404.html'].includes(path);
+      }
+    })
   ],
 
   vite: {

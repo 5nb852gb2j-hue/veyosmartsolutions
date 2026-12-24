@@ -19,12 +19,16 @@ const {
 	noindex = false,
 } = Astro.props;
 
-const siteUrl = "https://veyosmartsolutions.com";
+const siteUrl = Astro.site?.origin ?? "https://veyosmartsolutions.com";
 
 /*
  * Canonical URL van de huidige pagina.
  */
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const pathname = Astro.url.pathname;
+const canonicalPath = pathname.endsWith(".html")
+	? pathname
+	: pathname.replace(/\/+$/, "") + "/";
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 
 /*
  * Afbeeldingen
