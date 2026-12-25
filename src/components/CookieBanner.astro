@@ -10,8 +10,7 @@
       </h2>
 
       <p class="mt-2 text-white/70 leading-7">
-        VeYo Smart Solutions gebruikt noodzakelijke cookies zodat de website correct werkt.
-        Met jouw toestemming gebruiken we ook analytische cookies om onze website te verbeteren.
+        We onthouden uw cookievoorkeur. Alleen met uw toestemming gebruiken we Google Analytics om bezoek en contactacties te meten.
       </p>
 
       <a
@@ -22,9 +21,10 @@
       </a>
     </div>
 
-    <div class="flex gap-3">
+    <div class="flex flex-wrap gap-3">
 
       <button
+        type="button"
         id="cookie-reject"
         class="px-5 py-3 rounded-xl border border-white/20 text-white hover:bg-white/10 transition"
       >
@@ -32,6 +32,7 @@
       </button>
 
       <button
+        type="button"
         id="cookie-accept"
         class="px-5 py-3 rounded-xl bg-[#d4af37] text-black font-semibold hover:brightness-110 transition"
       >
@@ -43,62 +44,134 @@
   </div>
 </div>
 
+
 <script is:inline>
-const consentKey = "veyo-cookie-consent";
+(() => {
+  const consentKey = "veyo-cookie-consent";
+  const leadKey = "veyo-confirmed-lead";
+  const measurementId = "G-F18859SKSZ";
+  const production = location.hostname === "veyosmartsolutions.com";
+  const allowedServices = new Set(["smart-home","homey","wifi","beveiliging","deurbel","verlichting","audio","toegang","energie","anders","onbekend"]);
+  const banner = document.getElementById("cookie-banner");
+  const accept = document.getElementById("cookie-accept");
+  const reject = document.getElementById("cookie-reject");
+  if (!banner || !accept || !reject) return;
+  let consent = null;
+  try { consent = localStorage.getItem(consentKey); } catch {}
+  let loaded = false;
+  const disabledKey = "ga-disable-" + measurementId;
 
-const banner = document.getElementById("cookie-banner");
-const accept = document.getElementById("cookie-accept");
-const reject = document.getElementById("cookie-reject");
-
-function updateConsent(granted){
-
-    if(window.gtag){
-
-        window.gtag("consent","update",{
-
-            analytics_storage: granted ? "granted" : "denied",
-
-            ad_storage:"denied",
-
-            ad_user_data:"denied",
-
-            ad_personalization:"denied"
-
-        });
-
+  function record(event, parameters) {
+    if (production && consent === "accepted" && loaded && window.gtag) {
+      window.gtag("event", event, parameters);
     }
+  }
 
-    localStorage.setItem(consentKey,granted ? "accepted" : "rejected");
+  function enableAnalytics() {
+    if (!production || loaded || consent !== "accepted") return;
+    loaded = true;
+    window[disabledKey] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", {
+      analytics_storage:"denied", ad_storage:"denied",
+      ad_user_data:"denied", ad_personalization:"denied"
+    });
+    window.gtag("consent", "update", {
+      analytics_storage:"granted", ad_storage:"denied",
+      ad_user_data:"denied", ad_personalization:"denied"
+    });
+    window.gtag("js", new Date());
+    window.gtag("config", measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+    document.head.appendChild(script);
+  }
 
+  function eraseAnalyticsCookies() {
+    for (const raw of document.cookie.split(";")) {
+      const name = raw.split("=")[0].trim();
+      if (name === "_ga" || name.startsWith("_ga_")) {
+        for (const domain of ["", "; domain=" + location.hostname, "; domain=.veyosmartsolutions.com"]) {
+          document.cookie = name + "=; Max-Age=0; path=/" + domain;
+        }
+      }
+    }
+  }
+
+  function updateConsent(next) {
+    const reload = loaded && next === "rejected";
+    consent = next;
+    try { localStorage.setItem(consentKey, next); } catch {}
     banner.classList.add("hidden");
+    if (next === "accepted") enableAnalytics();
+    else {
+      window[disabledKey] = true;
+      eraseAnalyticsCookies();
+      try { sessionStorage.removeItem(leadKey); } catch {}
+      if (reload) location.reload();
+    }
+  }
 
-}
+  if (consent === "accepted") enableAnalytics();
+  else if (consent !== "rejected") banner.classList.remove("hidden");
+  accept.addEventListener("click", () => updateConsent("accepted"));
+  reject.addEventListener("click", () => updateConsent("rejected"));
+  document.querySelectorAll("[data-cookie-settings]").forEach(button => {
+    button.addEventListener("click", () => {
+      banner.classList.remove("hidden");
+      accept.focus({ preventScroll: true });
+    });
+  });
 
-const saved = localStorage.getItem(consentKey);
+  // Only fixed labels are sent. Email addresses, phone numbers and form contents are excluded.
+  document.addEventListener("click", event => {
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    const href = link.getAttribute("href") || "";
+    let method = "";
+    if (href.startsWith("tel:")) method = "telefoon";
+    else if (href.startsWith("mailto:")) method = "email";
+    else if (href.startsWith("https://wa.me/")) method = "whatsapp";
+    if (method) {
+      record("contact_click", { contact_method: method });
+      return;
+    }
+    try {
+      const url = new URL(link.href, location.href);
+      if (url.origin === location.origin && url.hash === "#contact") {
+        const service = url.searchParams.get("dienst");
+        record("quote_click", { service_type: allowedServices.has(service) ? service : "onbekend" });
+      }
+    } catch {}
+  });
 
-if(saved==="accepted"){
+  window.veyoConfirmLead = service => {
+    if (production && consent === "accepted" && loaded) {
+      const type = allowedServices.has(service) ? service : "onbekend";
+      try {
+        sessionStorage.setItem(leadKey, JSON.stringify({ type, time: Date.now() }));
+      } catch {
+        record("generate_lead", { service_type: type });
+      }
+    }
+  };
 
-    updateConsent(true);
-
-}else if(saved==="rejected"){
-
-    updateConsent(false);
-
-}else{
-
-    banner.classList.remove("hidden");
-
-}
-
-accept.addEventListener("click",()=>{
-
-    updateConsent(true);
-
-});
-
-reject.addEventListener("click",()=>{
-
-    updateConsent(false);
-
-});
+  if (location.pathname.replace(/\/+$/, "") === "/bedankt") {
+    try {
+      const raw = sessionStorage.getItem(leadKey);
+      sessionStorage.removeItem(leadKey);
+      if (raw && consent === "accepted") {
+        const lead = JSON.parse(raw);
+        if (allowedServices.has(lead.type) && Date.now() - lead.time < 120000 && Date.now() >= lead.time) {
+          record("generate_lead", { service_type: lead.type });
+        }
+      }
+    } catch {}
+  }
+})();
 </script>

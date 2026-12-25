@@ -9,6 +9,7 @@ import {
 	MapPin,
 	Send,
 } from "lucide-astro";
+import { projectTypes } from "../data/contact";
 
 const voordelen = [
 	{
@@ -29,17 +30,7 @@ const voordelen = [
 	},
 ];
 
-const projectTypes = [
-	"Smart home & automatisatie",
-	"WiFi & netwerken",
-	"Camera’s & alarmsystemen (advies/verkoop)",
-	"Slimme videodeurbellen",
-	"Slimme verlichting",
-	"Audio & home cinema",
-	"Toegangscontrole",
-	"Energiebeheer",
-	"Anders",
-];
+
 ---
 
 <section
@@ -187,6 +178,7 @@ const projectTypes = [
 				</p>
 
 				<form
+					id="veyo-contact-form"
 					action="https://formspree.io/f/mykrddrg"
 					method="POST"
 					class="mt-8 space-y-5"
@@ -281,8 +273,8 @@ const projectTypes = [
 							<option value="">Kies een categorie</option>
 
 							{
-								projectTypes.map((type) => (
-									<option value={type}>{type}</option>
+								projectTypes.map(({ key, label }) => (
+									<option value={label} data-service={key}>{label}</option>
 								))
 							}
 						</select>
@@ -318,7 +310,7 @@ const projectTypes = [
 
 						<span>
 							Ik ga akkoord dat VeYo Smart Solutions mijn gegevens gebruikt
-							om contact op te nemen over deze aanvraag.
+							om contact op te nemen over deze aanvraag. Lees ons <a href="/privacy/" class="underline underline-offset-2 hover:text-white">privacybeleid</a>.
 						</span>
 					</label>
 
@@ -336,6 +328,8 @@ const projectTypes = [
 						/>
 					</button>
 
+					<p id="veyo-form-status" role="status" aria-live="polite" class="hidden rounded-xl border border-white/15 p-4 text-sm leading-6 text-neutral-200"></p>
+
 					<p class="mt-5 text-center text-sm text-neutral-500">
 						Meestal ontvangt u binnen
 						<span class="font-bold text-[#d4af37]">24 uur</span>
@@ -351,3 +345,58 @@ const projectTypes = [
 		</div>
 	</div>
 </section>
+<script is:inline>
+(() => {
+  const form = document.getElementById("veyo-contact-form");
+  if (!(form instanceof HTMLFormElement)) return;
+  const category = form.querySelector("#project");
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.getElementById("veyo-form-status");
+  if (!(category instanceof HTMLSelectElement) || !button || !status) return;
+
+  // Allow-listed category, never use arbitrary query text as form data.
+  const selected = new URLSearchParams(location.search).get("dienst");
+  const option = Array.from(category.options).find(item => item.dataset.service === selected);
+  if (option && !category.value) category.value = option.value;
+
+  let busy = false;
+  form.addEventListener("submit", async event => {
+    if (!window.fetch || !window.FormData) return; // Normal HTML form fallback.
+    event.preventDefault();
+    if (busy) return;
+    if (!form.reportValidity()) return;
+    busy = true;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    status.classList.remove("hidden");
+    status.textContent = "Uw aanvraag wordt verzonden…";
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timeout = controller ? setTimeout(() => controller.abort(), 25000) : null;
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        ...(controller ? { signal: controller.signal } : {}),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result || result.ok !== true) {
+        throw new Error("Onbevestigde inzending");
+      }
+      // Only a confirmed submission counts as a lead. Never pass form fields to Analytics.
+      if (typeof window.veyoConfirmLead === "function") {
+        window.veyoConfirmLead(category.selectedOptions[0]?.dataset.service || "onbekend");
+      }
+      status.textContent = "Uw aanvraag is ontvangen. U wordt doorgestuurd…";
+      location.assign("/bedankt/");
+    } catch {
+      status.textContent = "We konden de verzending niet bevestigen. Uw ingevulde gegevens blijven behouden. Probeer opnieuw of neem contact op via e-mail of WhatsApp.";
+      busy = false;
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+    } finally {
+      if (timeout !== null) clearTimeout(timeout);
+    }
+  });
+})();
+</script>

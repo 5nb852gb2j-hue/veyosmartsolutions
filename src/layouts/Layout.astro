@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import CookieBanner from "../components/CookieBanner.astro";
+import { googleProfile } from "../data/business";
 import { services, serviceAreas } from "../data/seo";
 
 interface Props {
@@ -137,6 +138,7 @@ const structuredData = {
 			sameAs: [
 				"https://www.facebook.com/VeYoSmartSolutions/",
 				"https://www.instagram.com/veyosmartsolutions/",
+				googleProfile,
 			],
 		},
 
@@ -250,34 +252,7 @@ const structuredData = {
 			set:html={JSON.stringify(structuredData)}
 		/>
 
-		<!-- Google Analytics: standaard geen toestemming -->
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
 
-			function gtag() {
-				window.dataLayer.push(arguments);
-			}
-
-			window.gtag = gtag;
-
-			gtag("consent", "default", {
-				analytics_storage: "denied",
-				ad_storage: "denied",
-				ad_user_data: "denied",
-				ad_personalization: "denied",
-				wait_for_update: 500,
-			});
-
-			gtag("js", new Date());
-
-			gtag("config", "G-F18859SKSZ");
-		</script>
-
-		<script
-			is:inline
-			async
-			src="https://www.googletagmanager.com/gtag/js?id=G-F18859SKSZ"
-		></script>
 	</head>
 
 	<body>

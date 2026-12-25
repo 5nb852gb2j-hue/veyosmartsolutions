@@ -3,10 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import Header from "./Header.astro";
 import RealisationCases from "./RealisationCases.astro";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-astro";
+import { contactLink, type ProjectType } from "../data/contact";
 import type { Realisation } from "../data/realisations";
 
 interface Props { project: Realisation }
 const { project } = Astro.props;
+const category: Record<string, ProjectType> = { "bold-deursloten": "toegang", "tado-verwarming": "energie" };
 ---
 
 <Layout title={project.slug === "tado-verwarming" ? `${project.seoTitle} | VeYo` : `${project.seoTitle} | VeYo Smart Solutions`} description={project.description}>
@@ -32,7 +34,7 @@ const { project } = Astro.props;
         <h2 class="text-3xl font-black tracking-tight sm:text-4xl">Een oplossing op maat van uw woning?</h2>
         <p class="mx-auto mt-4 max-w-xl text-lg leading-8 text-neutral-400">Vertel ons wat u nodig hebt. We bekijken samen welke slimme technologie het beste past bij uw situatie.</p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <a href="/#contact" class="button gap-3">{project.contactLabel}<ArrowRight size={19} aria-hidden="true" /></a>
+          <a href={contactLink(category[project.slug] ?? "anders")} class="button gap-3">{project.contactLabel}<ArrowRight size={19} aria-hidden="true" /></a>
           <a href={project.service.href} class="button button--secondary">{project.service.label}</a>
         </div>
         <a href="/#projecten" class="mt-6 inline-flex items-center gap-2 text-sm gold hover:underline"><ArrowLeft size={16} aria-hidden="true" /> Bekijk alle realisaties</a>
