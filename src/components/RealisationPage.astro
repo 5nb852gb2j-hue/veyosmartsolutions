@@ -9,7 +9,7 @@ interface Props { project: Realisation }
 const { project } = Astro.props;
 ---
 
-<Layout title={`${project.seoTitle} | VeYo Smart Solutions`} description={project.description}>
+<Layout title={project.slug === "tado-verwarming" ? `${project.seoTitle} | VeYo` : `${project.seoTitle} | VeYo Smart Solutions`} description={project.description}>
   <Header />
   <main>
     <section class="relative overflow-hidden border-b border-[#d4af37]/15 bg-[#090909] pb-16 pt-36 sm:pb-20 sm:pt-40">

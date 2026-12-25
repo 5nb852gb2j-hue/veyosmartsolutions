@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+  priority?: boolean;
+}
+const { class: className = "w-full max-w-[280px]", priority = false } = Astro.props;
+---
+<img
+  src="/images/certifications/homey-certified-installer.png"
+  alt="Homey Certified Installer"
+  width="1000"
+  height="411"
+  loading={priority ? "eager" : "lazy"}
+  decoding="async"
+  class:list={["h-auto rounded-lg", className]}
+/>

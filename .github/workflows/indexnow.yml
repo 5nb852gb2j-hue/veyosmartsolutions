@@ -1,0 +1,40 @@
+name: IndexNow na publicatie
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veyo-indexnow-main
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Vergelijk vorige versie en meld na deployment
+        env:
+          PREVIOUS_SHA: ${{ github.event.before }}
+        run: |
+          if [[ "$PREVIOUS_SHA" =~ ^[0-9a-f]{40}$ && "$PREVIOUS_SHA" != "0000000000000000000000000000000000000000" ]] && git cat-file -e "$PREVIOUS_SHA^{commit}"; then
+            git worktree add --detach "$RUNNER_TEMP/veyo-previous" "$PREVIOUS_SHA"
+            (cd "$RUNNER_TEMP/veyo-previous" && npm ci && GITHUB_SHA="$PREVIOUS_SHA" npm run build)
+            npm run indexnow -- --previous "$RUNNER_TEMP/veyo-previous/dist"
+          else
+            npm run indexnow
+          fi

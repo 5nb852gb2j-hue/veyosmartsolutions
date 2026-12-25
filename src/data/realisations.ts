@@ -104,7 +104,7 @@ export const realisations: Realisation[] = [
   {
     slug: tado,
     title: "Slimme verwarming met tado° X",
-    seoTitle: "tado° X thermostaat en radiatorknoppen – realisatie",
+    seoTitle: "tado° X installatie – thermostaat & radiatorknoppen",
     description: "Bekijk een afgewerkte tado° X-installatie met slimme thermostaat en radiatorknoppen voor gerichte temperatuurregeling in de woning.",
     category: "Energiebeheer & klimaat",
     service: { href: "/energie-klimaat/", label: "Meer over slimme thermostaten" },

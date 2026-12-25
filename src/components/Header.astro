@@ -5,6 +5,7 @@ import {
 	ChevronDown,
 	House,
 	Wifi,
+	Workflow,
 	Lightbulb,
 	ShieldCheck,
 	Zap,
@@ -24,6 +25,11 @@ const serviceLinks = [
 		label: "Smart home & automatisatie",
 		href: "/smart-home/",
 		icon: House,
+	},
+	{
+		label: "Homey-installateur",
+		href: "/homey-installateur/",
+		icon: Workflow,
 	},
 	{
 		label: "WiFi & netwerken",
@@ -100,7 +106,7 @@ const serviceLinks = [
 					</a>
 
 					<div
-						class="pointer-events-none absolute left-0 top-full w-[340px] translate-y-2 rounded-2xl border border-white/10 bg-[#101010]/98 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover/services:pointer-events-auto group-hover/services:translate-y-0 group-hover/services:opacity-100"
+						class="pointer-events-none absolute left-0 top-full w-[340px] translate-y-2 rounded-2xl border border-white/10 bg-[#101010]/98 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-200 group-hover/services:pointer-events-auto group-hover/services:translate-y-0 group-hover/services:opacity-100 group-focus-within/services:pointer-events-auto group-focus-within/services:translate-y-0 group-focus-within/services:opacity-100 max-h-[calc(100vh-5rem)] overflow-y-auto"
 					>
 						<div class="space-y-1">
 							{

@@ -1,4 +1,5 @@
 ---
+import HomeyHighlight from "../components/HomeyHighlight.astro";
 import RelatedRealisation from "../components/RelatedRealisation.astro";
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
@@ -20,10 +21,10 @@ import {
 } from "lucide-astro";
 
 const title =
-	"Domotica & Homey-installatie Jabbeke | VeYo Smart Solutions";
+	"Domotica & smart home Jabbeke | VeYo Smart Solutions";
 
 const description =
-	"Domotica of Homey laten installeren in Jabbeke, Brugge of Oostende? VeYo helpt met slimme verlichting, verwarming, deursloten en automatisaties op maat.";
+	"Uw woning automatiseren in Jabbeke, Brugge of Oostende? VeYo helpt met slimme verlichting, verwarming, deursloten en automatisaties op maat.";
 
 const solutions = [
 	{
@@ -199,7 +200,7 @@ const benefits = [
 							gebruik én klaar voor toekomstige uitbreidingen.
 						</p>
 						<p class="mt-5 text-lg leading-8 text-neutral-400">
-							We helpen ook met de installatie en configuratie van Homey Pro,
+							Als gecertificeerde <a href="/homey-installateur/" class="gold underline underline-offset-4">Homey-installateur</a> helpen we ook met de installatie en configuratie van Homey Pro,
 							het koppelen van bestaande toestellen en het maken van automatisaties
 							(Flows). We bekijken welke slimme deursloten, zoals Bold of Nuki,
 							en andere apparaten geschikt zijn voor uw woning. Voor verwarming
@@ -210,6 +211,7 @@ const benefits = [
 						</p>
 					</div>
 				</div>
+				<HomeyHighlight />
 			</div>
 		</section>
 

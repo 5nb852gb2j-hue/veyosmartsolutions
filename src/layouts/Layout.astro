@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
 import CookieBanner from "../components/CookieBanner.astro";
+import { services, serviceAreas } from "../data/seo";
 
 interface Props {
 	title?: string;
@@ -25,9 +26,11 @@ const siteUrl = Astro.site?.origin ?? "https://veyosmartsolutions.com";
  * Canonical URL van de huidige pagina.
  */
 const pathname = Astro.url.pathname;
-const canonicalPath = pathname.endsWith(".html")
-	? pathname
-	: pathname.replace(/\/+$/, "") + "/";
+const canonicalPath = pathname.replace(/\/+$/, "") === "/404"
+	? "/404.html"
+	: pathname.endsWith(".html")
+		? pathname
+		: pathname.replace(/\/+$/, "") + "/";
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 
 /*
@@ -35,7 +38,11 @@ const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
  */
 const socialImage = new URL(image, siteUrl).toString();
 const businessImage = new URL("/og-image.png", siteUrl).toString();
-const faviconUrl = new URL("/veyo-favicon.png", siteUrl).toString();
+const faviconUrl = new URL("/veyo-icon-96.png", siteUrl).toString();
+const serviceName = services[canonicalPath as keyof typeof services];
+const serviceId = `${canonicalUrl}#service`;
+const homeyPage = canonicalPath === "/homey-installateur/";
+const breadcrumbId = `${canonicalUrl}#breadcrumb`;
 
 /*
  * Structured data
@@ -74,6 +81,13 @@ const structuredData = {
 			founder: {
 				"@type": "Person",
 				name: "Yordi Verheecke",
+                "@id": `${siteUrl}/#yordi`,
+                hasCredential: {
+                    "@type": "EducationalOccupationalCredential",
+                    name: "Homey Certified Installer",
+                    credentialCategory: "Professional certification",
+                    recognizedBy: { "@type": "Organization", name: "Athom", url: "https://homey.app/" },
+                },
 			},
 
 			address: {
@@ -83,16 +97,15 @@ const structuredData = {
 				addressCountry: "BE",
 			},
 
-			areaServed: [
-				{
-					"@type": "AdministrativeArea",
-					name: "West-Vlaanderen",
-				},
-				{
-					"@type": "AdministrativeArea",
-					name: "Oost-Vlaanderen",
-				},
-			],
+			areaServed: serviceAreas,
+            hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Diensten van VeYo Smart Solutions",
+                itemListElement: Object.entries(services).map(([path, name]) => ({
+                    "@type": "Offer",
+                    itemOffered: { "@type": "Service", name, "@id": `${siteUrl}${path}#service`, url: `${siteUrl}${path}` },
+                })),
+            },
 
 			contactPoint: {
 				"@type": "ContactPoint",
@@ -106,6 +119,9 @@ const structuredData = {
 			knowsAbout: [
 				"Smart home",
 				"Domotica",
+				"Homey Pro",
+				"Homey Pro mini",
+				"Homey Flow en Advanced Flow",
 				"Smart home automatisatie",
 				"WiFi-installatie",
 				"Thuisnetwerken",
@@ -130,6 +146,8 @@ const structuredData = {
 			url: canonicalUrl,
 			name: title,
 			description: description,
+            ...(serviceName ? { mainEntity: { "@id": serviceId } } : {}),
+            ...(homeyPage ? { breadcrumb: { "@id": breadcrumbId } } : {}),
 			isPartOf: {
 				"@id": `${siteUrl}/#website`,
 			},
@@ -138,6 +156,25 @@ const structuredData = {
 			},
 			inLanguage: "nl-BE",
 		},
+        ...(serviceName ? [{
+            "@type": "Service",
+            "@id": serviceId,
+            name: serviceName,
+            serviceType: serviceName,
+            description,
+            url: canonicalUrl,
+            provider: { "@id": `${siteUrl}/#business` },
+            areaServed: serviceAreas,
+        }] : []),
+        ...(homeyPage ? [{
+            "@type": "BreadcrumbList",
+            "@id": breadcrumbId,
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+                { "@type": "ListItem", position: 2, name: "Smart home", item: `${siteUrl}/smart-home/` },
+                { "@type": "ListItem", position: 3, name: "Homey-installateur", item: canonicalUrl },
+            ],
+        }] : []),
 	],
 };
 ---
@@ -166,12 +203,14 @@ const structuredData = {
 		<link
 			rel="icon"
 			type="image/png"
-			href="/veyo-favicon.png?v=10"
+			href="/veyo-icon-96.png"
+			sizes="96x96"
 		/>
 
 		<link
 			rel="apple-touch-icon"
-			href="/veyo-favicon.png?v=10"
+			href="/veyo-touch-icon.png"
+			sizes="180x180"
 		/>
 
 		<!-- Open Graph -->
@@ -186,8 +225,8 @@ const structuredData = {
 		<meta property="og:image" content={socialImage} />
 		<meta property="og:image:secure_url" content={socialImage} />
 		<meta property="og:image:type" content="image/png" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
+		<meta property="og:image:width" content="1734" />
+		<meta property="og:image:height" content="907" />
 
 		<meta
 			property="og:image:alt"

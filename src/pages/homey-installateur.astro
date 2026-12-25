@@ -1,0 +1,138 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import HomeyBadge from "../components/HomeyBadge.astro";
+import { ArrowRight, Check, ChevronDown, House, Workflow, Settings, Wrench, MapPin, Smartphone } from "lucide-astro";
+
+const title = "Homey-installateur Jabbeke, Brugge & Oostende | VeYo";
+const description = "Homey Certified Installer in Jabbeke. VeYo helpt met Homey Pro, Pro mini, slimme automatisaties (Flows), installatie en ondersteuning in West- en Oost-Vlaanderen.";
+
+const services = [
+  { icon: House, title: "Homey Pro & Homey Pro mini", text: "We bepalen welke hub geschikt is voor uw woning, rekening houdend met uw apparaten, de benodigde verbindingen en eventuele toekomstige uitbreidingen." },
+  { icon: Smartphone, title: "Apparaten centraal verbinden", text: "We koppelen compatibele verlichting, thermostaten, sensoren, rolluiken, slimme deursloten en andere ondersteunde toestellen aan Homey." },
+  { icon: Workflow, title: "Flow & Advanced Flow", text: "Van een eenvoudige avondroutine tot automatisaties met meerdere voorwaarden: we stellen uw Flows in en testen ze samen met u." },
+  { icon: Wrench, title: "Ondersteuning & uitbreiding", text: "Heeft u al Homey? We onderzoeken problemen met uw bestaande automatisaties, configuratie of verbindingen en helpen uw systeem verder uitbouwen." },
+];
+
+const examples = [
+  { title: "Verlichting op het juiste moment", text: "Laat verlichting aangaan bij beweging wanneer het donker is, of activeer een vaste avondsfeer met één actie." },
+  { title: "Comfort en energie", text: "Stem compatibele thermostaten af op uw dagindeling en laat toestellen samenwerken met gegevens over uw energieverbruik." },
+  { title: "Rolluiken en zonwering", text: "Laat ondersteunde rolluiken of screens automatisch reageren op tijd, licht of temperatuur, met behoud van handmatige bediening." },
+];
+
+const faq = [
+  { question: "Heb ik Homey Pro of Homey Pro mini nodig?", answer: "Dat hangt af van uw toestellen en de verbindingen die ze nodig hebben. Beide modellen ondersteunen Flows. Homey Pro biedt meer ingebouwde mogelijkheden voor bepaalde draadloze protocollen; voor Pro mini kan in sommige situaties een extra Homey Bridge nodig zijn. We controleren dat vooraf." },
+  { question: "Kunnen mijn bestaande slimme apparaten behouden blijven?", answer: "Vaak wel. We kijken per merk, model en functie of er een geschikte Homey-app of andere ondersteunde koppeling beschikbaar is. Niet alle apparaten of functies zijn compatibel." },
+  { question: "Kunnen jullie ook mijn bestaande Homey verbeteren?", answer: "Ja. Ook als u uw Homey zelf gekocht of ingesteld hebt, kunt u bij VeYo terecht voor hulp met de configuratie, Flows, koppelingen en uitbreidingen." },
+  { question: "Wat kost een Homey-installatie?", answer: "De prijs hangt af van de hub, het aantal toestellen, de complexiteit van de automatisaties en de benodigde werkuren. We bespreken eerst uw situatie en stellen vervolgens een offerte op maat op." },
+  { question: "In welke regio komt VeYo ter plaatse?", answer: "VeYo is gevestigd in Jabbeke en werkt op locatie in West- en Oost-Vlaanderen, onder andere in de regio Brugge en Oostende. Contacteer ons om uw project en locatie te bespreken." },
+];
+---
+<Layout title={title} description={description}>
+  <Header />
+  <main>
+    <section class="relative overflow-hidden border-b border-[#d4af37]/15 bg-[#090909] pb-20 pt-32 sm:pb-24 sm:pt-40">
+      <div class="pointer-events-none absolute -right-36 -top-32 h-[580px] w-[580px] rounded-full bg-[#d4af37]/10 blur-[150px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <nav aria-label="Broodkruimelnavigatie" class="mb-9 flex flex-wrap items-center gap-2 text-sm text-neutral-400">
+          <a href="/" class="hover:text-white">Home</a><span aria-hidden="true">/</span>
+          <a href="/smart-home/" class="hover:text-white">Smart home</a><span aria-hidden="true">/</span>
+          <span aria-current="page" class="text-[#d4af37]">Homey-installateur</span>
+        </nav>
+        <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-16">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.2em] text-[#d4af37]">Homey Certified Installer · Jabbeke</p>
+            <h1 class="mt-5 text-4xl font-black leading-[1.05] tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
+              Eén Homey. <span class="text-[#d4af37]">Een slimme woning die samenwerkt.</span>
+            </h1>
+            <p class="mt-7 max-w-2xl text-lg leading-8 text-neutral-300">
+              Homey laten installeren, uw bestaande Homey uitbreiden of hulp nodig met Flows?
+              Bij VeYo Smart Solutions krijgt u persoonlijk advies, professionele configuratie en duidelijke uitleg.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="/#contact" class="button gap-2 max-w-full text-center">Bespreek uw Homey-project <ArrowRight size={19} aria-hidden="true" /></a>
+              <a href="#homey-diensten" class="button button--secondary">Bekijk de mogelijkheden</a>
+            </div>
+          </div>
+          <div class="rounded-3xl border border-[#d4af37]/25 bg-[#141414] p-6 sm:p-8">
+            <HomeyBadge class="w-full max-w-none" priority />
+            <h2 class="mt-6 text-xl font-black text-white">Gecertificeerde expertise</h2>
+            <p class="mt-3 leading-7 text-neutral-300">
+              Yordi Verheecke behaalde de officiële Homey-installateurscertificering. U kunt rekenen op een persoonlijk aanspreekpunt voor uw slimme woning.
+            </p>
+            <p class="mt-5 flex items-start gap-2 text-sm text-neutral-300"><MapPin size={19} class="shrink-0 text-[#d4af37]" aria-hidden="true" /> Jabbeke, Brugge, Oostende en West- & Oost-Vlaanderen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="homey-diensten" class="scroll-mt-24 bg-[#0d0d0d] py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <h2 class="max-w-3xl text-3xl font-black tracking-tight text-white sm:text-5xl">Van installatie tot <span class="text-[#d4af37]">slimme automatisaties.</span></h2>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-neutral-400">Homey is een centraal platform waarmee compatibele slimme apparaten van verschillende merken via één omgeving kunnen samenwerken. We stemmen de oplossing af op uw woning, niet omgekeerd.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          {services.map(({icon: Icon, title, text}) => (
+            <article class="rounded-2xl border border-white/10 bg-white/[0.035] p-7">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#d4af37]/30 bg-[#d4af37]/10 text-[#d4af37]"><Icon size={25} aria-hidden="true" /></div>
+              <h3 class="mt-5 text-xl font-black text-white">{title}</h3>
+              <p class="mt-3 leading-7 text-neutral-400">{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#090909] py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h2 class="text-3xl font-black tracking-tight sm:text-5xl">Wat kan Homey <span class="text-[#d4af37]">voor u betekenen?</span></h2>
+            <p class="mt-6 text-lg leading-8 text-neutral-400">Enkele mogelijke automatisaties, afhankelijk van uw bestaande apparatuur en ondersteuning in Homey.</p>
+            <ul class="mt-7 space-y-5">
+              {examples.map(({title,text}) => (
+                <li class="flex items-start gap-3">
+                  <Check size={22} class="mt-1 shrink-0 text-[#d4af37]" aria-hidden="true" />
+                  <div><h3 class="font-bold text-white">{title}</h3><p class="mt-1 leading-7 text-neutral-400">{text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141414] p-7 sm:p-9">
+            <Settings size={30} class="text-[#d4af37]" aria-hidden="true" />
+            <h2 class="mt-5 text-2xl font-black">Een betrouwbare basis.</h2>
+            <p class="mt-4 leading-7 text-neutral-400">We beoordelen de compatibiliteit van uw apparaten, de kwaliteit van uw netwerk en welke automatisaties zinvol zijn. Na configuratie testen we de afgesproken functies met u.</p>
+            <div class="mt-6 space-y-3">
+              <a href="/wifi-netwerken/" class="block font-bold text-[#d4af37] hover:underline">Professionele WiFi & netwerken →</a>
+              <a href="/energie-klimaat/" class="block font-bold text-[#d4af37] hover:underline">Slimme verwarming & energiebeheer →</a>
+              <a href="/slimme-verlichting/" class="block font-bold text-[#d4af37] hover:underline">Slimme verlichting →</a>
+              <a href="/smart-home/" class="block font-bold text-[#d4af37] hover:underline">Alle smart home-oplossingen →</a>
+            </div>
+            <p class="mt-6 text-sm leading-6 text-neutral-400">Meer informatie over ondersteunde apparaten vindt u in de <a href="https://homey.app/nl-be/apps/" class="underline underline-offset-4">Homey App Store</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#0d0d0d] py-20 sm:py-28">
+      <div class="mx-auto max-w-4xl px-6 lg:px-8">
+        <h2 class="text-3xl font-black tracking-tight sm:text-5xl">Veelgestelde vragen over Homey.</h2>
+        <div class="mt-9 space-y-3">
+          {faq.map(({question,answer}) => (
+            <details class="group rounded-xl border border-white/10 bg-[#171717] px-5 sm:px-7">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-bold text-white focus-visible:outline-2 focus-visible:outline-[#d4af37]">{question}<ChevronDown size={20} class="shrink-0 text-[#d4af37] transition group-open:rotate-180" aria-hidden="true" /></summary>
+              <p class="pb-5 leading-7 text-neutral-300">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#090909] py-20 sm:py-24">
+      <div class="mx-auto max-w-4xl px-6 text-center">
+        <h2 class="text-3xl font-black tracking-tight sm:text-5xl">Klaar voor <span class="text-[#d4af37]">uw slimme woning?</span></h2>
+        <p class="mx-auto mt-5 max-w-2xl text-lg leading-8 text-neutral-400">Vertel ons welke apparaten u hebt en wat u graag wilt automatiseren. We bekijken samen wat mogelijk is.</p>
+        <a href="/#contact" class="button mt-8 gap-2">Vraag vrijblijvend advies <ArrowRight size={19} aria-hidden="true" /></a>
+      </div>
+    </section>
+  </main>
+</Layout>

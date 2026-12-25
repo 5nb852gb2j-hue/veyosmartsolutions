@@ -85,37 +85,37 @@ const benefits = [
 
 const gallery = [
 	{
-		src: "/images/projects/smart-lighting/detail1.jpeg",
+		src: "/images/projects/smart-lighting/detail1.webp",
 		alt: "Slimme buitenverlichting aan een moderne woning",
 		className: "sm:col-span-2 lg:row-span-2",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail2.jpeg",
+		src: "/images/projects/smart-lighting/detail2.webp",
 		alt: "Slimme wandverlichting aan een gevel",
 		className: "",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail3.jpeg",
+		src: "/images/projects/smart-lighting/detail3.webp",
 		alt: "Sfeervolle buitenverlichting rond een woning",
 		className: "",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail4.jpeg",
+		src: "/images/projects/smart-lighting/detail4.webp",
 		alt: "Slimme verlichting langs een oprit of tuinpad",
 		className: "",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail5.jpeg",
+		src: "/images/projects/smart-lighting/detail5.webp",
 		alt: "Detail van een slim geplaatst verlichtingsarmatuur",
 		className: "",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail6.jpeg",
+		src: "/images/projects/smart-lighting/detail6.webp",
 		alt: "Slimme binnenverlichting in een woning",
 		className: "sm:col-span-2",
 	},
 	{
-		src: "/images/projects/smart-lighting/detail7.jpeg",
+		src: "/images/projects/smart-lighting/detail7.webp",
 		alt: "Binnen- of buitenverlichting geïntegreerd in de woning",
 		className: "",
 	},
@@ -197,7 +197,10 @@ const gallery = [
 					class="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#111111]"
 				>
 					<img
-						src="/images/projects/smart-lighting/hero.jpeg"
+						decoding="async"
+						loading="eager"
+						fetchpriority="high"
+						src="/images/projects/smart-lighting/hero.webp"
 						alt="Slimme verlichting binnen en buiten bij een moderne woning"
 						class="h-[500px] w-full object-cover transition duration-700 group-hover:scale-[1.015] sm:h-[620px] lg:h-[760px]"
 					/>
@@ -395,7 +398,9 @@ const gallery = [
 							class="col-span-2 overflow-hidden rounded-3xl border border-white/10"
 						>
 							<img
-								src="/images/projects/smart-lighting/detail1.jpeg"
+						decoding="async"
+						loading="lazy"
+								src="/images/projects/smart-lighting/detail1.webp"
 								alt="Overzicht van slimme verlichting rond een woning"
 								class="h-[420px] w-full object-cover"
 							/>
@@ -405,7 +410,9 @@ const gallery = [
 							class="overflow-hidden rounded-2xl border border-white/10"
 						>
 							<img
-								src="/images/projects/smart-lighting/detail2.jpeg"
+						decoding="async"
+						loading="lazy"
+								src="/images/projects/smart-lighting/detail2.webp"
 								alt="Detail van slimme buitenverlichting"
 								class="h-[300px] w-full object-cover"
 							/>
@@ -415,7 +422,9 @@ const gallery = [
 							class="overflow-hidden rounded-2xl border border-white/10"
 						>
 							<img
-								src="/images/projects/smart-lighting/detail6.jpeg"
+						decoding="async"
+						loading="lazy"
+								src="/images/projects/smart-lighting/detail6.webp"
 								alt="Slimme binnenverlichting"
 								class="h-[300px] w-full object-cover"
 							/>

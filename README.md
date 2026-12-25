@@ -44,3 +44,20 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## IndexNow (Bing en andere deelnemende zoekmachines)
+
+Bij een push naar `main` vergelijkt de GitHub Actions-workflow de sitemaps,
+HTML en lokaal gelinkte statische bestanden met de vorige versie. De workflow
+wacht op het overeenkomstige commitnummer op het hoofddomein en meldt dan
+nieuwe, gewijzigde en verwijderde URL's aan IndexNow. De verificatiesleutel in
+`public/` is openbaar en hoort bij het protocol; er is geen geheim nodig.
+
+- Lokaal controleren: `npm run build && npm run indexnow -- --dry-run` (geen verzoek).
+- Bij een mislukte workflow: controleer Cloudflare Pages en voer op GitHub
+  onder **Actions → IndexNow na publicatie → Run workflow** de workflow op
+  `main` opnieuw uit; die meldt alle sitemap-URL's.
+- Een succesvolle melding garandeert geen indexering. Gebruik voor Google
+  de bestaande sitemap en Google Search Console.
+- Laat Cloudflare Pages op `main` bouwen; het openbare
+  `/seo-deployment.txt` moet de actieve commit bevatten. Cache die tekst niet.
